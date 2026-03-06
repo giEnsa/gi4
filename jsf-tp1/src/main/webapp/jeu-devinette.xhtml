@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:H="http://java.sun.com/jsf/html">
+<f:view>
+    <h:outputText value="Welcome to devinette game"/>
+    <h:form id="form">
+        <h:inputText
+                id="inputNumber"
+                value="#{devinetteBean.inputNumber}"
+                required="true"
+                requiredMessage="The input number is required"
+                placeholder="enter an integer"
+                disabled="#{devinetteBean.disabledInput}"
+        /><br/>
+        <h:message for="inputNumber" showSummary="true" showDetail="false"/>
+
+        <br/>
+        <h:commandButton value="try ( #{devinetteBean.chances} )" action="#{devinetteBean.submit()}" disabled="#{devinetteBean.disabledInput}" /><br/><br/>
+<!--        <H:outputText value="#{devinetteBean.message}" /><br/><br/>-->
+        <H:outputText value="target : #{devinetteBean.target}"  /><br/><br/>
+        <h:commandButton value="reset" action="#{devinetteBean.reset()}" /><br/><br/>
+
+
+
+    </h:form>
+</f:view>
+</html>
